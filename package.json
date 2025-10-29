@@ -1,0 +1,47 @@
+{
+"name": "copy-all-text",
+"displayName": "Copy All Text",
+"description": "Adds an editor title button to copy the entire active file to the clipboard.",
+"publisher": "your-publisher-id",
+"version": "0.0.1",
+"engines": {
+"vscode": "^1.75.0"
+},
+"categories": [
+"Other"
+],
+"activationEvents": [
+"onCommand:copy-all-text.copyActiveEditor"
+],
+"main": "./out/extension.js",
+"contributes": {
+"commands": [
+{
+"command": "copy-all-text.copyActiveEditor",
+"title": "Copy Entire File to Clipboard",
+"icon": "$(copy)"
+}
+],
+"menus": {
+"editor/title": [
+{
+"command": "copy-all-text.copyActiveEditor",
+"group": "navigation@1",
+"when": "true"
+}
+]
+}
+},
+"scripts": {
+"vscode:prepublish": "npm run compile",
+"compile": "tsc -p ./",
+"watch": "tsc -watch -p ./",
+"lint": "echo 'No linter configured'",
+"package": "vsce package"
+},
+"devDependencies": {
+"@types/vscode": "^1.75.0",
+"typescript": "^5.4.0",
+"vsce": "^2.15.0"
+}
+}
